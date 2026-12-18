@@ -4,12 +4,12 @@ import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModItems {
@@ -17,21 +17,26 @@ public class ModItems {
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, AwakeningSuits.MODID);
 
-    private static DeferredItem<Item> armor(String name, ArmorMaterial material, ArmorType type) {
-        return ITEMS.registerItem(name, Item::new, new Item.Properties().humanoidArmor(material, type));
+    // The Item.Properties are built INSIDE the lambda so they are only created when the game
+    // is actually registering items (registries are unfrozen then). Building them earlier,
+    // in a static field initializer, crashes with "Registry is already frozen".
+    private static Supplier<Item> armor(String name, ArmorMaterial material, ArmorType type) {
+        return ITEMS.register(name, id -> new Item(new Item.Properties()
+                .setId(ResourceKey.create(Registries.ITEM, id))
+                .humanoidArmor(material, type)));
     }
 
     // ---- Spider suit ----
-    public static final DeferredItem<Item> SPIDER_HELMET     = armor("spider_helmet",     ModArmorMaterials.SPIDER, ArmorType.HELMET);
-    public static final DeferredItem<Item> SPIDER_CHESTPLATE = armor("spider_chestplate", ModArmorMaterials.SPIDER, ArmorType.CHESTPLATE);
-    public static final DeferredItem<Item> SPIDER_LEGGINGS   = armor("spider_leggings",   ModArmorMaterials.SPIDER, ArmorType.LEGGINGS);
-    public static final DeferredItem<Item> SPIDER_BOOTS      = armor("spider_boots",      ModArmorMaterials.SPIDER, ArmorType.BOOTS);
+    public static final Supplier<Item> SPIDER_HELMET     = armor("spider_helmet",     ModArmorMaterials.SPIDER, ArmorType.HELMET);
+    public static final Supplier<Item> SPIDER_CHESTPLATE = armor("spider_chestplate", ModArmorMaterials.SPIDER, ArmorType.CHESTPLATE);
+    public static final Supplier<Item> SPIDER_LEGGINGS   = armor("spider_leggings",   ModArmorMaterials.SPIDER, ArmorType.LEGGINGS);
+    public static final Supplier<Item> SPIDER_BOOTS      = armor("spider_boots",      ModArmorMaterials.SPIDER, ArmorType.BOOTS);
 
     // ---- Star suit ----
-    public static final DeferredItem<Item> STAR_HELMET     = armor("star_helmet",     ModArmorMaterials.STAR, ArmorType.HELMET);
-    public static final DeferredItem<Item> STAR_CHESTPLATE = armor("star_chestplate", ModArmorMaterials.STAR, ArmorType.CHESTPLATE);
-    public static final DeferredItem<Item> STAR_LEGGINGS   = armor("star_leggings",   ModArmorMaterials.STAR, ArmorType.LEGGINGS);
-    public static final DeferredItem<Item> STAR_BOOTS      = armor("star_boots",      ModArmorMaterials.STAR, ArmorType.BOOTS);
+    public static final Supplier<Item> STAR_HELMET     = armor("star_helmet",     ModArmorMaterials.STAR, ArmorType.HELMET);
+    public static final Supplier<Item> STAR_CHESTPLATE = armor("star_chestplate", ModArmorMaterials.STAR, ArmorType.CHESTPLATE);
+    public static final Supplier<Item> STAR_LEGGINGS   = armor("star_leggings",   ModArmorMaterials.STAR, ArmorType.LEGGINGS);
+    public static final Supplier<Item> STAR_BOOTS      = armor("star_boots",      ModArmorMaterials.STAR, ArmorType.BOOTS);
 
     public static final Supplier<CreativeModeTab> SUITS_TAB = TABS.register("suits", () ->
             CreativeModeTab.builder()
