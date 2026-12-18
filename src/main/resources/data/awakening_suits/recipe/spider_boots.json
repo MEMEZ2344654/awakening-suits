@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "R": "minecraft:red_wool",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "R R",
+    "S S"
+  ],
+  "result": {
+    "id": "awakening_suits:spider_boots",
+    "count": 1
+  }
+}
