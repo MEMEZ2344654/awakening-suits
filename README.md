@@ -28,3 +28,7 @@ Needs Java 21.
 
 ## Renaming the mod id
 The id `awakening_suits` appears in `gradle.properties`, `AwakeningSuits.java`, and the `assets/awakening_suits` and `data/awakening_suits` folders plus the `awakening_suits:` references inside the json files there. Change all of them together.
+
+## Stats and enchanting
+Both suits use vanilla netherite stats (20 armor points for a full set, toughness 3, knockback resistance 0.1 per piece, repaired with netherite ingots).
+They are enchantable: `humanoidArmor(...)` marks them enchantable and the files in `data/minecraft/tags/item/enchantable/` add them to vanilla's enchantment item tags (Protection, Unbreaking, Mending, Thorns, Respiration, Feather Falling, etc.).

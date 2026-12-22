@@ -28,25 +28,27 @@ public class ModArmorMaterials {
         return map;
     }
 
+    // MAX stats = vanilla netherite: 3 + 6 + 8 + 3 = 20 armor points (a full armor bar),
+    // toughness 3, knockback resistance 0.1 per piece, durability multiplier 37.
     // Texture files: textures/entity/equipment/humanoid/spider.png (+ humanoid_leggings/spider.png)
     public static final ArmorMaterial SPIDER = new ArmorMaterial(
-            15,                                   // durability multiplier (iron = 15)
-            defense(2, 5, 6, 2, 5),               // same protection as iron
-            12,                                   // enchantability
-            SoundEvents.ARMOR_EQUIP_LEATHER,
-            0.0F,                                 // toughness
-            0.0F,                                 // knockback resistance
-            ItemTags.REPAIRS_LEATHER_ARMOR,
+            37,                                   // durability multiplier (netherite = 37)
+            defense(3, 6, 8, 3, 19),
+            15,                                   // enchantability (netherite = 15, gold = 25)
+            SoundEvents.ARMOR_EQUIP_NETHERITE,
+            3.0F,                                 // toughness
+            0.1F,                                 // knockback resistance
+            ItemTags.REPAIRS_NETHERITE_ARMOR,     // repair with netherite ingots
             asset("spider"));
 
     // Texture files: textures/entity/equipment/humanoid/star.png (+ humanoid_leggings/star.png)
     public static final ArmorMaterial STAR = new ArmorMaterial(
-            33,                                   // durability multiplier (diamond = 33)
-            defense(3, 6, 8, 3, 11),              // same protection as diamond
+            37,
+            defense(3, 6, 8, 3, 19),
             15,
-            SoundEvents.ARMOR_EQUIP_DIAMOND,
-            2.0F,
-            0.0F,
-            ItemTags.REPAIRS_DIAMOND_ARMOR,
+            SoundEvents.ARMOR_EQUIP_NETHERITE,
+            3.0F,
+            0.1F,
+            ItemTags.REPAIRS_NETHERITE_ARMOR,
             asset("star"));
 }
