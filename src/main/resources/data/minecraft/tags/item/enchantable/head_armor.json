@@ -1,8 +1,6 @@
 {
   "replace": false,
   "values": [
-    "awakening_suits:spider_helmet",
-    "awakening_suits:star_helmet",
     "awakening_suits:storm_caller_suit_helmet",
     "awakening_suits:pyrokinetic_suit_helmet",
     "awakening_suits:regenerator_suit_helmet",

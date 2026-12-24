@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:black_wool",
+    "N": "minecraft:netherite_ingot",
+    "G": "minecraft:glow_ink_sac"
+  },
+  "pattern": [
+    "BNB",
+    "G G",
+    "B B"
+  ],
+  "result": {
+    "id": "awakening_suits:hydrokinetic_suit_leggings",
+    "count": 1
+  }
+}

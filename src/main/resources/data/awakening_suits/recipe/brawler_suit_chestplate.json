@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:black_wool",
+    "N": "minecraft:netherite_ingot",
+    "G": "minecraft:glow_ink_sac"
+  },
+  "pattern": [
+    "B B",
+    "BNB",
+    "GBG"
+  ],
+  "result": {
+    "id": "awakening_suits:brawler_suit_chestplate",
+    "count": 1
+  }
+}

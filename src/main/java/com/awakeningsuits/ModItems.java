@@ -27,16 +27,8 @@ public class ModItems {
     }
 
     // ---- Spider suit ----
-    public static final Supplier<Item> SPIDER_HELMET     = armor("spider_helmet",     ModArmorMaterials.SPIDER, ArmorType.HELMET);
-    public static final Supplier<Item> SPIDER_CHESTPLATE = armor("spider_chestplate", ModArmorMaterials.SPIDER, ArmorType.CHESTPLATE);
-    public static final Supplier<Item> SPIDER_LEGGINGS   = armor("spider_leggings",   ModArmorMaterials.SPIDER, ArmorType.LEGGINGS);
-    public static final Supplier<Item> SPIDER_BOOTS      = armor("spider_boots",      ModArmorMaterials.SPIDER, ArmorType.BOOTS);
 
     // ---- Star suit ----
-    public static final Supplier<Item> STAR_HELMET     = armor("star_helmet",     ModArmorMaterials.STAR, ArmorType.HELMET);
-    public static final Supplier<Item> STAR_CHESTPLATE = armor("star_chestplate", ModArmorMaterials.STAR, ArmorType.CHESTPLATE);
-    public static final Supplier<Item> STAR_LEGGINGS   = armor("star_leggings",   ModArmorMaterials.STAR, ArmorType.LEGGINGS);
-    public static final Supplier<Item> STAR_BOOTS      = armor("star_boots",      ModArmorMaterials.STAR, ArmorType.BOOTS);
 
     // ---- Power suits (one per Awakening power) ----
     public static final Supplier<Item> STORM_CALLER_SUIT_HELMET     = armor("storm_caller_suit_helmet",     ModArmorMaterials.POWER_STORM_CALLER, ArmorType.HELMET);
@@ -177,16 +169,8 @@ public class ModItems {
     public static final Supplier<CreativeModeTab> SUITS_TAB = TABS.register("suits", () ->
             CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + AwakeningSuits.MODID))
-                    .icon(() -> new ItemStack(STAR_HELMET.get()))
+                    .icon(() -> new ItemStack(PYROKINETIC_SUIT_HELMET.get()))
                     .displayItems((params, output) -> {
-                        output.accept(SPIDER_HELMET.get());
-                        output.accept(SPIDER_CHESTPLATE.get());
-                        output.accept(SPIDER_LEGGINGS.get());
-                        output.accept(SPIDER_BOOTS.get());
-                        output.accept(STAR_HELMET.get());
-                        output.accept(STAR_CHESTPLATE.get());
-                        output.accept(STAR_LEGGINGS.get());
-                        output.accept(STAR_BOOTS.get());
                         output.accept(STORM_CALLER_SUIT_HELMET.get()); output.accept(STORM_CALLER_SUIT_CHESTPLATE.get());
                         output.accept(STORM_CALLER_SUIT_LEGGINGS.get()); output.accept(STORM_CALLER_SUIT_BOOTS.get());
                         output.accept(PYROKINETIC_SUIT_HELMET.get()); output.accept(PYROKINETIC_SUIT_CHESTPLATE.get());

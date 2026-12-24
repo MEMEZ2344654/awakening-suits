@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:black_wool",
+    "N": "minecraft:netherite_ingot",
+    "G": "minecraft:glow_ink_sac"
+  },
+  "pattern": [
+    "B B",
+    "G G"
+  ],
+  "result": {
+    "id": "awakening_suits:aerokinetic_suit_boots",
+    "count": 1
+  }
+}

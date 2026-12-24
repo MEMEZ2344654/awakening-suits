@@ -1,6 +1,6 @@
 # Awakening Suits
 
-NeoForge 1.21.11 armor mod: **Spider** and **Star** suits (helmet, chestplate, leggings, boots) with crafting recipes and a creative tab.
+NeoForge 1.21.11 armor mod: a suit for each Awakening power (helmet, chestplate, leggings, boots) with crafting recipes and a creative tab.
 
 ## Getting the jar
 1. Push this repo to GitHub.

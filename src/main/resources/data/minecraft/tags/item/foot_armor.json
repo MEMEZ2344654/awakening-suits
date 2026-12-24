@@ -1,8 +1,6 @@
 {
   "replace": false,
   "values": [
-    "awakening_suits:spider_boots",
-    "awakening_suits:star_boots",
     "awakening_suits:storm_caller_suit_boots",
     "awakening_suits:pyrokinetic_suit_boots",
     "awakening_suits:regenerator_suit_boots",
