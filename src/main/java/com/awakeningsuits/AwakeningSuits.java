@@ -9,6 +9,7 @@ public class AwakeningSuits {
 
     public AwakeningSuits(IEventBus modEventBus) {
         ModBlocks.BLOCKS.register(modEventBus);
+        ModMenus.MENUS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModItems.TABS.register(modEventBus);
         modEventBus.addListener(ModPacks::addPacks);

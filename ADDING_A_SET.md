@@ -12,4 +12,4 @@
    - add the 4 pieces to the tag files in `data/minecraft/tags/item/`
    Easiest: copy the files of an existing set and rename them.
 
-The bench menu, the box block and the armor stand spawning all pick the new set up automatically.
+The bench list, the box block and the armor stand spawning all pick the new set up automatically.
