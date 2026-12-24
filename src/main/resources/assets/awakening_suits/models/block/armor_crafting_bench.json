@@ -1,8 +1,12 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "top": "awakening_suits:block/armor_crafting_bench_top",
-    "side": "awakening_suits:block/armor_crafting_bench_side",
-    "bottom": "awakening_suits:block/armor_crafting_bench_bottom"
+    "particle": "awakening_suits:block/armor_crafting_bench_side",
+    "down": "awakening_suits:block/armor_crafting_bench_bottom",
+    "up": "awakening_suits:block/armor_crafting_bench_top",
+    "north": "awakening_suits:block/armor_crafting_bench_front",
+    "south": "awakening_suits:block/armor_crafting_bench_front",
+    "east": "awakening_suits:block/armor_crafting_bench_side",
+    "west": "awakening_suits:block/armor_crafting_bench_side"
   }
 }
