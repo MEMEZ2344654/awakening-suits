@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "W": "minecraft:white_wool",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "W W",
+    "G G"
+  ],
+  "result": {
+    "id": "awakening_suits:star_boots",
+    "count": 1
+  }
+}
