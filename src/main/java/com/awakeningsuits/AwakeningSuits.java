@@ -8,6 +8,7 @@ public class AwakeningSuits {
     public static final String MODID = "awakening_suits";
 
     public AwakeningSuits(IEventBus modEventBus) {
+        ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModItems.TABS.register(modEventBus);
         modEventBus.addListener(ModPacks::addPacks);

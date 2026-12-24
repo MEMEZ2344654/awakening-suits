@@ -1,6 +1,7 @@
 package com.awakeningsuits;
 
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import net.minecraft.resources.Identifier;
@@ -28,39 +29,16 @@ public class ModArmorMaterials {
         return map;
     }
 
-
-
-    // One material per power suit: all use max (netherite) stats.
+    // MAX stats = vanilla netherite: 3 + 6 + 8 + 3 = 20 armor points, toughness 3, knockback resistance 0.1, durability 37.
     private static ArmorMaterial make(String name) {
         return new ArmorMaterial(37, defense(3, 6, 8, 3, 19), 15, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0F, 0.1F,
                 ItemTags.REPAIRS_NETHERITE_ARMOR, asset(name));
     }
 
-    public static final ArmorMaterial POWER_STORM_CALLER = make("storm_caller_suit");
-    public static final ArmorMaterial POWER_PYROKINETIC = make("pyrokinetic_suit");
-    public static final ArmorMaterial POWER_REGENERATOR = make("regenerator_suit");
-    public static final ArmorMaterial POWER_CRYOKINETIC = make("cryokinetic_suit");
-    public static final ArmorMaterial POWER_GRAVITON = make("graviton_suit");
-    public static final ArmorMaterial POWER_CHRONOKINETIC = make("chronokinetic_suit");
-    public static final ArmorMaterial POWER_HYDROKINETIC = make("hydrokinetic_suit");
-    public static final ArmorMaterial POWER_RIFT = make("rift_suit");
-    public static final ArmorMaterial POWER_NUCLEAR = make("nuclear_suit");
-    public static final ArmorMaterial POWER_SHADOW = make("shadow_suit");
-    public static final ArmorMaterial POWER_SUMMONING = make("summoning_suit");
-    public static final ArmorMaterial POWER_SUN = make("sun_suit");
-    public static final ArmorMaterial POWER_SCALER = make("scaler_suit");
-    public static final ArmorMaterial POWER_SPIDER = make("spider_suit");
-    public static final ArmorMaterial POWER_REAPER = make("reaper_suit");
-    public static final ArmorMaterial POWER_GEOKINETIC = make("geokinetic_suit");
-    public static final ArmorMaterial POWER_EXOSAVANT = make("exosavant_suit");
-    public static final ArmorMaterial POWER_GAMMA = make("gamma_suit");
-    public static final ArmorMaterial POWER_PHYTOKINETIC = make("phytokinetic_suit");
-    public static final ArmorMaterial POWER_AEROKINETIC = make("aerokinetic_suit");
-    public static final ArmorMaterial POWER_BRAWLER = make("brawler_suit");
-    public static final ArmorMaterial POWER_VELOCITY = make("velocity_suit");
-    public static final ArmorMaterial POWER_COMMAND = make("command_suit");
-    public static final ArmorMaterial POWER_KINETIC_CHARGER = make("kinetic_charger_suit");
-    public static final ArmorMaterial POWER_RUIN = make("ruin_suit");
-    public static final ArmorMaterial POWER_STAR = make("star_suit");
-    public static final ArmorMaterial POWER_LIMITLESS = make("limitless_suit");
+    /** One material per set id (equipment asset: assets/awakening_suits/equipment/<id>_suit.json). */
+    public static final Map<String, ArmorMaterial> MATERIALS = new LinkedHashMap<>();
+
+    static {
+        for (String id : ArmorSets.SETS.keySet()) MATERIALS.put(id, make(id + "_suit"));
+    }
 }

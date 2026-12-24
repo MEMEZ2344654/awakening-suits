@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "minecraft:black_wool",
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:crafting_table"
+  },
+  "pattern": [
+    "WWW",
+    "ICI",
+    "III"
+  ],
+  "result": {
+    "id": "awakening_suits:armor_crafting_bench",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "awakening_suits:block/armor_crafting_bench_top",
+    "side": "awakening_suits:block/armor_crafting_bench_side",
+    "bottom": "awakening_suits:block/armor_crafting_bench_bottom"
+  }
+}
