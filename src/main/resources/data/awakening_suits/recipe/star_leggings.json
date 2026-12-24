@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:black_wool",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "BBB",
+    "I I",
+    "B B"
+  ],
+  "result": {
+    "id": "awakening_suits:star_leggings",
+    "count": 1
+  }
+}
