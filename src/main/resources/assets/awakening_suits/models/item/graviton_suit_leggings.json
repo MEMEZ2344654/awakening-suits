@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "awakening_suits:item/graviton_suit_leggings"
+  }
+}

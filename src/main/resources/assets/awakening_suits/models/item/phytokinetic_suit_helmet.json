@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "awakening_suits:item/phytokinetic_suit_helmet"
+  }
+}

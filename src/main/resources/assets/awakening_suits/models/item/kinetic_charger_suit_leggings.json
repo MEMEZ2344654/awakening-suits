@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "awakening_suits:item/kinetic_charger_suit_leggings"
+  }
+}
