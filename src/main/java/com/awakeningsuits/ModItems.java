@@ -46,10 +46,8 @@ public class ModItems {
                     .title(Component.translatable("itemGroup." + AwakeningSuits.MODID))
                     .icon(() -> new ItemStack(ModBlocks.BENCH_ITEM.get()))
                     .displayItems((params, output) -> {
+                        // Only the bench is listed. Boxes come from the bench; armor pieces come from the boxes.
                         output.accept(ModBlocks.BENCH_ITEM.get());
-                        for (var box : ModBlocks.BOX_ITEMS.values()) output.accept(box.get());
-                        for (List<Supplier<Item>> set : PIECES.values())
-                            for (Supplier<Item> piece : set) output.accept(piece.get());
                     })
                     .build());
 }
