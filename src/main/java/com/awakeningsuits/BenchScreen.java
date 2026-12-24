@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
  * Clicking Craft sends a menu-button click to the server (BenchMenu#clickMenuButton).
  */
 public class BenchScreen extends Screen implements MenuAccess<BenchMenu> {
-    private static final int W = 312, H = 196, ROWS = 7;
+    private static final int W = 360, H = 204, ROWS = 6;
     private final BenchMenu menu;
     private final List<ArmorSets.ArmorSet> sets = new ArrayList<>(ArmorSets.SETS.values());
     private int selected = 0;
@@ -57,14 +57,14 @@ public class BenchScreen extends Screen implements MenuAccess<BenchMenu> {
             this.addRenderableWidget(Button.builder(label, b -> {
                 selected = pick;
                 this.rebuildWidgets();
-            }).bounds(left + 30, top + 32 + r * 22, 98, 20).build());
+            }).bounds(left + 30, top + 31 + r * 22, 98, 20).build());
         }
         this.addRenderableWidget(Button.builder(Component.literal("Up"), b -> {
             if (scroll > 0) { scroll--; this.rebuildWidgets(); }
-        }).bounds(left + 6, top + H - 28, 58, 18).build());
+        }).bounds(left + 6, top + H - 30, 58, 18).build());
         this.addRenderableWidget(Button.builder(Component.literal("Down"), b -> {
             if (scroll + ROWS < sets.size()) { scroll++; this.rebuildWidgets(); }
-        }).bounds(left + 68, top + H - 28, 58, 18).build());
+        }).bounds(left + 68, top + H - 30, 58, 18).build());
         craftButton = this.addRenderableWidget(Button.builder(Component.literal("Craft Set"), b -> {
             if (this.minecraft != null && this.minecraft.gameMode != null)
                 this.minecraft.gameMode.handleInventoryButtonClick(menu.containerId, selected);
@@ -78,8 +78,8 @@ public class BenchScreen extends Screen implements MenuAccess<BenchMenu> {
         super.renderBackground(g, mouseX, mouseY, partialTick);
         g.fill(left - 2, top - 2, left + W + 2, top + H + 2, 0xFF000000);
         g.fill(left, top, left + W, top + H, 0xFF3A3A3F);
-        g.fill(left + 4, top + 28, left + 132, top + H - 32, 0xFF1B1C20);
-        g.fill(left + 136, top + 28, left + W - 4, top + H - 32, 0xFF202226);
+        g.fill(left + 4, top + 28, left + 132, top + H - 36, 0xFF1B1C20);
+        g.fill(left + 136, top + 28, left + W - 4, top + H - 36, 0xFF202226);
     }
 
     @Override
@@ -94,42 +94,42 @@ public class BenchScreen extends Screen implements MenuAccess<BenchMenu> {
         for (int r = 0; r < ROWS; r++) {
             int index = scroll + r;
             if (index >= sets.size()) break;
-            g.renderItem(new ItemStack(ModItems.PIECES.get(sets.get(index).id()).get(0).get()), left + 9, top + 34 + r * 22);
+            g.renderItem(new ItemStack(ModItems.PIECES.get(sets.get(index).id()).get(0).get()), left + 9, top + 33 + r * 22);
         }
 
         // details
         int x = left + 142, y = top + 34;
         g.drawString(this.font, Component.literal(set.name() + " Armor Set"), x, y, 0xFFFFD24A);
-        g.drawString(this.font, Component.literal("Helmet, chestplate, leggings and boots."), x, y + 12, 0xFFAAAAAA);
+        g.drawString(this.font, Component.literal("Helmet, chestplate, leggings, boots"), x, y + 12, 0xFFAAAAAA);
 
-        int gx = x, gy = y + 28;
-        for (int i = 0; i < 9; i++) {
+        int gx = x, gy = y + 26;
+        for (int i = 0; i < 6; i++) {
             int sx = gx + (i % 3) * 22, sy = gy + (i / 3) * 22;
             g.fill(sx, sy, sx + 20, sy + 20, 0xFF8B8B8B);
             g.fill(sx + 1, sy + 1, sx + 19, sy + 19, 0xFF373737);
         }
-        for (int i = 0; i < set.costs().size() && i < 9; i++) {
+        for (int i = 0; i < set.costs().size() && i < 6; i++) {
             ArmorSets.Cost c = set.costs().get(i);
             int sx = gx + (i % 3) * 22 + 2, sy = gy + (i / 3) * 22 + 2;
             g.renderItem(new ItemStack(ArmorCrafting.itemOf(c.item())), sx, sy);
             String n = String.valueOf(c.count());
             g.drawString(this.font, n, sx + 17 - this.font.width(n), sy + 9, 0xFFFFFFFF);
         }
-        g.drawString(this.font, Component.literal("->"), gx + 72, gy + 26, 0xFFFFFFFF);
-        int rx = gx + 90, ry = gy + 22;
+        g.drawString(this.font, Component.literal("->"), gx + 72, gy + 17, 0xFFFFFFFF);
+        int rx = gx + 90, ry = gy + 9;
         g.fill(rx, ry, rx + 26, ry + 26, 0xFF8B8B8B);
         g.fill(rx + 1, ry + 1, rx + 25, ry + 25, 0xFF373737);
         g.renderItem(new ItemStack(ModBlocks.BOX_ITEMS.get(set.id()).get()), rx + 5, ry + 5);
 
         // requirements
-        int qy = gy + 70;
+        int qy = gy + 52;
         g.drawString(this.font, Component.literal("Requirements:"), x, qy, 0xFFFFFFFF);
         for (int i = 0; i < set.costs().size(); i++) {
             ArmorSets.Cost c = set.costs().get(i);
             Item item = ArmorCrafting.itemOf(c.item());
             int have = this.minecraft != null && this.minecraft.player != null ? ArmorCrafting.count(this.minecraft.player, item) : 0;
             boolean ok = have >= c.count() || (this.minecraft != null && this.minecraft.player != null && this.minecraft.player.getAbilities().instabuild);
-            String line = new ItemStack(item).getHoverName().getString() + " x" + c.count() + "  (you have " + have + ")";
+            String line = c.count() + "x " + new ItemStack(item).getHoverName().getString() + "  (" + have + "/" + c.count() + ")";
             g.drawString(this.font, Component.literal(line), x, qy + 11 + i * 10, ok ? 0xFF7CFF7C : 0xFFFF6B6B);
         }
     }
