@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "awakening_suits:spider_suit"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "awakening_suits:spider_suit"
+      }
+    ]
+  }
+}

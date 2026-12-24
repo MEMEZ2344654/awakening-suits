@@ -32,3 +32,6 @@ The id `awakening_suits` appears in `gradle.properties`, `AwakeningSuits.java`, 
 ## Stats and enchanting
 Both suits use vanilla netherite stats (20 armor points for a full set, toughness 3, knockback resistance 0.1 per piece, repaired with netherite ingots).
 They are enchantable: `humanoidArmor(...)` marks them enchantable and the files in `data/minecraft/tags/item/enchantable/` add them to vanilla's enchantment item tags (Protection, Unbreaking, Mending, Thorns, Respiration, Feather Falling, etc.).
+
+## Bundled resource pack
+`src/main/resources/resourcepacks/ghast_dynasty_dragon/` is the "Ghast Dynasty dragon only" pack (Ender Dragon reskin). It shows up in Options > Resource Packs as **Ghast Dynasty Dragon** and must be switched on there. Its `.jem` models need OptiFine or Entity Model Features to take effect; the texture alone also loads without them. All credit for that pack goes to its original author.
